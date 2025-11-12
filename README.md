@@ -63,48 +63,7 @@ INSERT INTO bookings VALUES (2, 'Ben', 2, 1);
 
 ---
 
-## 4️⃣ PL/SQL Script Demonstrating All Concepts
-
-```sql
-SET SERVEROUTPUT ON;
-
-DECLARE
-  TYPE flight_rec IS RECORD (
-    flight_id       flights.flight_id%TYPE,
-    flight_name     flights.flight_name%TYPE,
-    destination     flights.destination%TYPE,
-    available_seats flights.available_seats%TYPE
-  );
-
-  TYPE flight_table IS TABLE OF flight_rec;
-  flight_list flight_table;
-
-BEGIN
-  SELECT flight_id, flight_name, destination, available_seats
-  BULK COLLECT INTO flight_list
-  FROM flights;
-
-  DBMS_OUTPUT.PUT_LINE('--- Flight List ---');
-
-  FOR i IN 1 .. flight_list.COUNT LOOP
-    IF flight_list(i).available_seats < 0 THEN
-      GOTO error_label;
-    END IF;
-
-    DBMS_OUTPUT.PUT_LINE('Flight: ' || flight_list(i).flight_name || 
-                         ' | Destination: ' || flight_list(i).destination ||
-                         ' | Seats: ' || flight_list(i).available_seats);
-  END LOOP;
-
-  DBMS_OUTPUT.PUT_LINE('--- All flights processed successfully ---');
-  RETURN;
-
-  <<error_label>>
-  DBMS_OUTPUT.PUT_LINE('⚠ Error: Flight ' || flight_list(i).flight_name || ' has invalid seat count!');
-  DBMS_OUTPUT.PUT_LINE('Process stopped due to invalid data.');
-END;
-/
-```
+`
 
 ## 4️⃣ PL/SQL Script Demonstrating All Concepts
 
@@ -253,21 +212,10 @@ DBMS_OUTPUT.PUT_LINE('Flight: ' || flight_list(i).flight_name ||
 
 ---
 
-## 6️⃣ SQL Queries for Testing
-
-```sql
-SELECT * FROM flights;
-SELECT * FROM bookings;
-SELECT flight_id, COUNT(*) AS booked_seats
-FROM bookings
-GROUP BY flight_id;
-```
 
 ---
 
----
-
-## 8️⃣ Notes
+## 6️⃣Notes
 
 - Always enable `SET SERVEROUTPUT ON` to see DBMS output.  
 - The invalid seat count (-5) in `RwandaAir-303` demonstrates GOTO error handling.  
